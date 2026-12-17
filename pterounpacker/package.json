@@ -1,0 +1,33 @@
+{
+  "name": "@pteropack/pterounpacker",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Pterounpacker — Pterodactyl 2.0 native extension for installing .ppack modpack archives",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "package": "node scripts/package-pteroext.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@pteropack/shared": "*",
+    "lucide-react": "^0.475.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/adm-zip": "^0.5.7",
+    "@types/archiver": "^6.0.3",
+    "@types/node": "^22.13.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "adm-zip": "^0.5.16",
+    "archiver": "^7.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.1.1"
+  }
+}

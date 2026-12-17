@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.ppack
+*.pteroext
+.vite/
+coverage/
+.DS_Store
+Thumbs.db
+pteropacker/.venv/
+pteropacker/build/
+pteropacker/dist/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

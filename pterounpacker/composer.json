@@ -1,0 +1,24 @@
+{
+  "name": "pteropack/pterounpacker",
+  "description": "Pterodactyl 2.0 native extension for installing .ppack Minecraft modpacks with automatic software selection and userdata protection.",
+  "type": "pterodactyl-extension",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "ext-zip": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Pteropack\\Pterounpacker\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Pteropack\\Pterounpacker\\PterounpackerServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

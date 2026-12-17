@@ -1,0 +1,77 @@
+{
+  "id": "pterounpacker",
+  "name": "Pterounpacker",
+  "version": "1.0.0",
+  "description": "Install .ppack Minecraft modpack archives onto Pterodactyl 2.0 servers with automatic software matching and userdata protection.",
+  "provider": "Pteropack\\Pterounpacker\\PterounpackerServiceProvider",
+  "autoload": {
+    "Pteropack\\Pterounpacker\\": "src"
+  },
+  "requires": {
+    "panel": "^2.0.0-dev",
+    "sdk": "^2.0",
+    "php": "^8.3"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "punpack",
+    "screens": [
+      {
+        "id": "pterounpacker",
+        "area": "server",
+        "path": "pteropack",
+        "nav": {
+          "label": "Pteropack",
+          "icon": "package",
+          "order": 45
+        },
+        "permission": "ext.pterounpacker.view"
+      }
+    ]
+  },
+  "config": {
+    "max_upload_mb": {
+      "type": "integer",
+      "label": "Maximum Upload Size (MB)",
+      "description": "Maximum allowed .ppack archive upload size in megabytes.",
+      "default": 2048
+    },
+    "egg_id_vanilla": {
+      "type": "integer",
+      "label": "Vanilla Egg ID",
+      "description": "Pterodactyl Egg ID for Vanilla Minecraft servers (0 for auto-detect).",
+      "default": 0
+    },
+    "egg_id_forge": {
+      "type": "integer",
+      "label": "Forge Egg ID",
+      "description": "Pterodactyl Egg ID for Forge servers (0 for auto-detect).",
+      "default": 0
+    },
+    "egg_id_neoforge": {
+      "type": "integer",
+      "label": "NeoForge Egg ID",
+      "description": "Pterodactyl Egg ID for NeoForge servers (0 for auto-detect).",
+      "default": 0
+    },
+    "egg_id_fabric": {
+      "type": "integer",
+      "label": "Fabric Egg ID",
+      "description": "Pterodactyl Egg ID for Fabric servers (0 for auto-detect).",
+      "default": 0
+    },
+    "egg_id_quilt": {
+      "type": "integer",
+      "label": "Quilt Egg ID",
+      "description": "Pterodactyl Egg ID for Quilt servers (0 for auto-detect).",
+      "default": 0
+    },
+    "protected_userdata": {
+      "type": "string",
+      "label": "Protected Userdata Entries",
+      "description": "Comma-separated list of world folders and userdata files preserved by default during modpack installation.",
+      "default": "world,world_nether,world_the_end,saves,backups,server.properties,ops.json,whitelist.json,banned-players.json,banned-ips.json,usercache.json,eula.txt"
+    }
+  }
+}

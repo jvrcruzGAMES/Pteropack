@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pteropack.dev/schemas/ppack-manifest.schema.json",
+  "title": "Pteropack .ppack Manifest",
+  "description": "Manifest describing a .ppack Minecraft modpack archive for Pterodactyl 2.0 installation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "pack",
+    "runtime",
+    "contents",
+    "userdata",
+    "createdAt",
+    "createdBy"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "slug", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "version": { "type": "string", "minLength": 1 },
+        "author": { "type": "string" },
+        "description": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "icon": { "type": "string" },
+        "iconUrl": { "type": "string" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["launcher"],
+          "properties": {
+            "launcher": { "type": "string", "enum": ["curseforge", "custom"] },
+            "instanceGuid": { "type": "string" },
+            "projectId": { "type": "integer", "minimum": 0 },
+            "fileId": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minecraftVersion", "modLoader", "java"],
+      "properties": {
+        "minecraftVersion": { "type": "string", "minLength": 1 },
+        "modLoader": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "version"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["vanilla", "forge", "neoforge", "fabric", "quilt"]
+            },
+            "version": { "type": ["string", "null"] },
+            "rawId": { "type": ["string", "null"] }
+          }
+        },
+        "java": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["recommendedMajorVersion"],
+          "properties": {
+            "recommendedMajorVersion": { "type": "integer", "minimum": 8 }
+          }
+        },
+        "memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "recommendedMb": { "type": "integer", "minimum": 512 }
+          }
+        }
+      }
+    },
+    "contents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rootPrefix",
+        "fileCount",
+        "totalBytes",
+        "modCount",
+        "includedTopLevel",
+        "excludedPatterns"
+      ],
+      "properties": {
+        "rootPrefix": { "type": "string", "const": "modpack/" },
+        "fileCount": { "type": "integer", "minimum": 0 },
+        "totalBytes": { "type": "integer", "minimum": 0 },
+        "modCount": { "type": "integer", "minimum": 0 },
+        "includedTopLevel": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "excludedPatterns": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "userdata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protectedDefaults"],
+      "properties": {
+        "protectedDefaults": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "createdBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "version"],
+      "properties": {
+        "tool": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

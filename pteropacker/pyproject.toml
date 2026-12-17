@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pteropacker"
+version = "1.0.0"
+description = "CurseForge Minecraft modpack scanner and .ppack archive builder for Pterodactyl 2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "PyQt6>=6.7",
+    "PyQt6-Fluent-Widgets>=1.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "jsonschema>=4.20",
+    "pyinstaller>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
